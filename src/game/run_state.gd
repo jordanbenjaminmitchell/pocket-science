@@ -14,8 +14,8 @@ const BOULDER_R := 26.5   # the biggest cue ball that still drops through a pock
 ## is to win each table in as few as possible.
 const BASE_CHALK := 5
 const TABLE_REFILL := 1
-const CHALK_PRICE := 3
-const CHALK_PRICE_STEP := 2
+const CHALK_PRICE := 2
+const CHALK_PRICE_STEP := 1
 const MAX_CHALK := 15
 const SHOT_FEE := 1
 
@@ -906,7 +906,7 @@ func _random_perk() -> String:
 	return pool[rng.randi_range(0, pool.size() - 1)]
 
 
-## What the next piece of Chalk costs in the Pro Shop: $3, then $5, $7...
+## What the next piece of Chalk costs in the Pro Shop: $2, then $3, $4...
 func chalk_price() -> int:
 	return CHALK_PRICE + CHALK_PRICE_STEP * chalk_bought
 

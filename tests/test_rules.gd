@@ -81,13 +81,13 @@ func _initialize() -> void:
 	check(ch.table_refill() == 1, "clearing a table gives exactly 1 Chalk")
 	ch.money = 20
 	var ch0 := ch.chalk
-	check(ch.chalk_price() == 3 and ch.buy_chalk() and ch.chalk == ch0 + 1 and ch.money == 17, "the Pro Shop sells Chalk for $3")
-	check(ch.chalk_price() == 5 and ch.buy_chalk() and ch.money == 12 and ch.chalk_price() == 7, "and each one costs $2 more")
-	ch.money = 6
+	check(ch.chalk_price() == 2 and ch.buy_chalk() and ch.chalk == ch0 + 1 and ch.money == 18, "the Pro Shop sells Chalk for $2")
+	check(ch.chalk_price() == 3 and ch.buy_chalk() and ch.money == 15 and ch.chalk_price() == 4, "and each one costs $1 more")
+	ch.money = 3
 	check(not ch.buy_chalk() and ch.chalk == ch0 + 2, "and you can't buy it without the money")
 	var chs := RunState.new()
 	chs.load_dict(ch.to_dict())
-	check(chs.chalk_price() == 7, "the rising price survives a save")
+	check(chs.chalk_price() == 4, "the rising price survives a save")
 	ch.advance_table()
 	ch.begin_table()
 	check(ch.chalk == c2 + 2 + 1, "Chalk carries to the next table: 2 bought, plus 1 for clearing (%d)" % ch.chalk)

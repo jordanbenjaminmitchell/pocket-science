@@ -110,6 +110,17 @@ Further levers, from least to most change to the rule:
 2. More money per cleared table, so buying Chalk is the main use of money.
 3. Starting with 7 Chalk.
 
+**Update 3: cheaper shop Chalk** ($2, then $1 more each time: $2, $3, $4...), same 32 runs:
+
+| Bot | Tables cleared (mean) | Before | Wins | Chalk bought (8 runs) |
+|---|---|---|---|---|
+| Novice | 1.1 | 1.4 | 0 / 8 | 7 |
+| Casual | 1.5 | 1.2 | 0 / 8 | 16 |
+| Builder | 1.9 | 1.8 | 0 / 8 | 10 |
+| Expert | 3.2 | 2.9 | 0 / 8 | 16 |
+
+Another small gain: half the casual runs now pass table 2, and the expert reaches table 7 in two runs. The novice change is within the noise of 8 runs.
+
 ### 2.2 Early game teaches too much at once (P1)
 - A first table shows, at once:
   - the table rule;

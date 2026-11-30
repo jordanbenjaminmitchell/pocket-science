@@ -15,7 +15,7 @@ The numbers every run uses.
 | Chalk at the start of a run | 5 | `RunState.BASE_CHALK` |  |  |
 | Most Chalk you can hold | 15 | `RunState.MAX_CHALK` |  |  |
 | Chalk back for clearing a table | 1 | `RunState.TABLE_REFILL` |  |  |
-| Chalk in the Pro Shop | $3, then $2 more each time | `RunState.chalk_price` |  |  |
+| Chalk in the Pro Shop | $2, then $1 more each time | `RunState.chalk_price` |  |  |
 | Chalk cost: every shot after the break | 1 | `RunState.SHOT_FEE` |  |  |
 | Chalk cost: a scratch | 2 | `RunState.apply_shot` |  |  |
 | Points lost for an early 8 | 15% of the table's target | `Catalog.EIGHT_PENALTY` |  |  |
