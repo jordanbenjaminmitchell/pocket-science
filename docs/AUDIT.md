@@ -75,6 +75,22 @@ Current rule: start with 5 Chalk, every shot after the break costs 1, a scratch 
 
   The last two are closest to real pool. This needs your call; it was your design.
 
+**Update (same day): the Chalk rule was changed** at the user's direction:
+- Clearing a table gives exactly 1 Chalk, with no bonus for clearing a rack.
+- Every shot after the break costs 1 and a scratch costs 2; an early 8 now costs its shot plus the points.
+- The Pro Shop sells Chalk at $3, then $2 more each time ($3, $5, $7...) for the rest of the run.
+
+Rerun of the same 32 simulated runs, with the bots buying Chalk when they hold under 4:
+
+| Bot | Wins | Tables cleared (mean) | Where runs end | Chalk bought (8 runs) |
+|---|---|---|---|---|
+| Novice | 0 / 8 | 0.9 | Table 1–2 | 4 |
+| Casual | 0 / 8 | 1.0 | Table 2 (all 8) | 11 |
+| Builder | 0 / 8 | 1.6 | Tables 2–3 | 9 |
+| Expert | 0 / 8 | 2.9 | Table 3 (best: all 8 cleared) | 16 |
+
+The scarcity works as intended (every shot matters, Chalk gets bought), but table 2's target of 120 is still out of reach for most runs. If the run should usually reach the middle tables, the knob that keeps "1 per table, 1 per shot" intact is the **targets on tables 2–4** (for example 120 → 90, 215 → 170, 270 → 230), or **starting Chalk** (5 → 7).
+
 ### 2.2 Early game teaches too much at once (P1)
 - A first table shows, at once:
   - the table rule;

@@ -52,7 +52,7 @@ func _initialize() -> void:
 	check(run.chalk == RunState.BASE_CHALK - 1 and o.chalk_lost, "miss costs chalk")
 	var hit := {"scored": true, "foul": "", "total": 30, "money": 1, "catalyst_gain": 0.0, "potted": [1], "shattered": [], "lines": []}
 	o = run.apply_shot(hit, false, 0, true)
-	check(o.rack_cleared and run.chalk == RunState.BASE_CHALK - 1 and run.heat == 0, "a scoring shot spends its Chalk, clearing the rack gives 1 back, and a single sink keeps Heat")
+	check(o.rack_cleared and run.chalk == RunState.BASE_CHALK - 2 and run.heat == 0, "a scoring shot spends its Chalk, clearing the rack gives none back, and a single sink keeps Heat")
 	var c_before := run.chalk
 	o = run.apply_shot(hit, false, 5, true)
 	check(run.chalk == c_before - RunState.SHOT_FEE and not o.chalk_lost and o.get("shot_fee", false), "every scoring shot after the break costs 1 Chalk, without counting as a loss")
@@ -78,10 +78,19 @@ func _initialize() -> void:
 	var o2 := ch.apply_shot({"scored": false, "foul": "Scratch", "total": 0, "money": 0, "catalyst_gain": 0.0, "potted": [], "shattered": []}, false, 9, false)
 	check(ch.chalk == c1 - 2 and int(o2.get("chalk_cost", 0)) == 2, "a scratch costs 2 Chalk")
 	var c2 := ch.chalk
-	check(ch.table_refill() == 2, "clearing a table gives back 2 Chalk")
+	check(ch.table_refill() == 1, "clearing a table gives exactly 1 Chalk")
+	ch.money = 20
+	var ch0 := ch.chalk
+	check(ch.chalk_price() == 3 and ch.buy_chalk() and ch.chalk == ch0 + 1 and ch.money == 17, "the Pro Shop sells Chalk for $3")
+	check(ch.chalk_price() == 5 and ch.buy_chalk() and ch.money == 12 and ch.chalk_price() == 7, "and each one costs $2 more")
+	ch.money = 6
+	check(not ch.buy_chalk() and ch.chalk == ch0 + 2, "and you can't buy it without the money")
+	var chs := RunState.new()
+	chs.load_dict(ch.to_dict())
+	check(chs.chalk_price() == 7, "the rising price survives a save")
 	ch.advance_table()
 	ch.begin_table()
-	check(ch.chalk == c2 + 2, "Chalk carries to the next table, plus 2 for clearing (%d)" % ch.chalk)
+	check(ch.chalk == c2 + 2 + 1, "Chalk carries to the next table: 2 bought, plus 1 for clearing (%d)" % ch.chalk)
 	ch.chalk = RunState.MAX_CHALK
 	ch.advance_table()
 	check(ch.chalk == RunState.MAX_CHALK, "never more than %d" % RunState.MAX_CHALK)
@@ -91,7 +100,7 @@ func _initialize() -> void:
 	ca.begin_table()
 	var c3 := ca.chalk
 	ca.advance_table()
-	check(ca.chalk == c3 + 3, "Calcium Chalk: +1 extra for each clear")
+	check(ca.chalk == c3 + 2, "Calcium Chalk: +1 extra for each clear")
 	var hr := RunState.new()
 	hr.start(7, "hotrod")
 	hr.begin_table()

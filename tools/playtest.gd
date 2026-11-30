@@ -309,6 +309,9 @@ func place_cue(sim: PoolSim, run: RunState, head_only: bool) -> void:
 ## ---------------------------------------------------------------- shopping
 func shop(run: RunState, rec: Dictionary) -> void:
 	run.roll_shop()
+	# Running low: buy Chalk first, while it is still cheap enough.
+	while run.chalk < 4 and run.chalk_price() <= maxi(5, run.money / 2) and run.buy_chalk():
+		rec.purchases.append({"type": "chalk", "id": "chalk", "t": run.table_index})
 	var rerolls := 0
 	for pass_i in 4:
 		var bought := false

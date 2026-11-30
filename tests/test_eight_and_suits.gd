@@ -47,7 +47,7 @@ func _initialize() -> void:
 	run.score = 40
 	var chalk0 := run.chalk
 	run.apply_shot({"scored": false, "foul": Scorer.EIGHT_FOUL, "total": 0, "money": 0, "catalyst_gain": 0.0, "potted": [8], "shattered": [], "lines": [], "penalty": 25, "eight_early": true}, false, 9, true)
-	check(run.score == 15 and run.chalk == chalk0 - 2, "an early 8 takes the penalty off the score and costs 2 Chalk")
+	check(run.score == 15 and run.chalk == chalk0 - 1, "an early 8 takes the penalty off the score and costs its shot")
 	check(score([hit(0, 5), pot(5), pot(8, 2)]).get("eight_early", false), "the scorer flags an early 8")
 	var safe8 := RunState.new()
 	safe8.start(3)

@@ -1,6 +1,6 @@
 # Balance review
 
-Every number in Pocket Science that a balance pass might change, read from the game's data on 2026-11-15.
+Every number in Pocket Science that a balance pass might change, read from the game's data on 2026-11-30.
 
 **How to use it:** write in the **Your note** column on any row, for example "cost 6 → 5", "too strong" or "cut". Leave the rest blank. Whoever makes the change ticks **Done** and notes what changed.
 
@@ -14,10 +14,10 @@ The numbers every run uses.
 |---|---|---|---|---|
 | Chalk at the start of a run | 5 | `RunState.BASE_CHALK` |  |  |
 | Most Chalk you can hold | 15 | `RunState.MAX_CHALK` |  |  |
-| Chalk back for clearing a table | 2 | `RunState.TABLE_REFILL` |  |  |
-| Chalk back for clearing a rack | 1 | `RunState.apply_shot` |  |  |
+| Chalk back for clearing a table | 1 | `RunState.TABLE_REFILL` |  |  |
+| Chalk in the Pro Shop | $3, then $2 more each time | `RunState.chalk_price` |  |  |
 | Chalk cost: every shot after the break | 1 | `RunState.SHOT_FEE` |  |  |
-| Chalk cost: a scratch, or the 8 going in early | 2 | `RunState.apply_shot` |  |  |
+| Chalk cost: a scratch | 2 | `RunState.apply_shot` |  |  |
 | Points lost for an early 8 | 15% of the table's target | `Catalog.EIGHT_PENALTY` |  |  |
 | Heat multiplier | ×(1 + 0.5 × Heat) | `Scorer.HEAT_STEP` |  |  |
 | Heat from a shot | +1 for every ball after the first (a single sink adds 0) | `Scorer.score` |  |  |

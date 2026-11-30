@@ -7,13 +7,15 @@ const MAX_PERKS := 6
 const SNELL_A := Vector2(430, 0)     # Snell's Law: the line between air (left) and glass (right)
 const SNELL_B := Vector2(570, 500)
 const BOULDER_R := 26.5   # the biggest cue ball that still drops through a pocket mouth
-## Chalk is your shots for the whole run: every shot after the break costs 1
-## (a scratch or an early 8 costs 2). You start with BASE_CHALK and clearing a
-## table gives back TABLE_REFILL, so a run of nine tables has about 21 shots:
-## each table has to be won in two or three, with shots that sink several balls
-## and a build that multiplies them.
+## Chalk is your shots for the whole run: every shot after the break costs 1,
+## a scratch costs 2. You start with BASE_CHALK, clearing a table gives exactly
+## TABLE_REFILL, and the Pro Shop sells more at a price that climbs every time
+## you buy (CHALK_PRICE, then +CHALK_PRICE_STEP). Every shot counts, so the aim
+## is to win each table in as few as possible.
 const BASE_CHALK := 5
-const TABLE_REFILL := 2
+const TABLE_REFILL := 1
+const CHALK_PRICE := 3
+const CHALK_PRICE_STEP := 2
 const MAX_CHALK := 15
 const SHOT_FEE := 1
 
@@ -51,6 +53,7 @@ var catalyst := 0.0
 var plan: Array[Dictionary] = []   # one entry per table: {target, rack, boss, lab, anomaly}
 var shop: Array[Dictionary] = []
 var reroll_cost := 2
+var chalk_bought := 0          # Chalk bought in the Pro Shop this run: each one costs more
 var endless := false
 var record_id := ""       # links this run to its Records entry
 var daily_key := ""       # yyyymmdd when this is a daily challenge
@@ -145,6 +148,7 @@ func start(s: int, cue_id: String = "maple", handicap_level: int = 0) -> void:
 	# A run starts with ten balls, 1 to 10 (one triangle); 11 to 15 come from the Pro Shop.
 	ball_set = range(1, START_BALLS + 1).filter(func(n): return not (c.get("remove", []) as Array).has(n))
 	removed_total = 0   # balls a cue starts without do not count as removed
+	chalk_bought = 0
 	ball_kinds = {}
 	seed_growth = {}
 	lucky_mult = {}
@@ -902,6 +906,22 @@ func _random_perk() -> String:
 	return pool[rng.randi_range(0, pool.size() - 1)]
 
 
+## What the next piece of Chalk costs in the Pro Shop: $3, then $5, $7...
+func chalk_price() -> int:
+	return CHALK_PRICE + CHALK_PRICE_STEP * chalk_bought
+
+
+## Buys one Chalk. False if you can't afford it or already hold the most.
+func buy_chalk() -> bool:
+	var price := chalk_price()
+	if money < price or chalk >= MAX_CHALK:
+		return false
+	money -= price
+	chalk += 1
+	chalk_bought += 1
+	return true
+
+
 func reroll() -> bool:
 	if money < reroll_cost:
 		return false
@@ -1112,8 +1132,8 @@ func apply_shot(res: Dictionary, was_break: bool, balls_left: int, cue_on_table:
 		if not free_break and not soft and insured:
 			insured_used += 1
 		if not free_break and not soft and not insured and not excused:
-			# A miss costs 1 Chalk; a scratch, or the 8 going in early, costs 2.
-			chalk_cost = 2 if res.foul == "Scratch" or res.foul == "The 8 went early" else 1
+			# A miss costs 1 Chalk like any shot; a scratch costs 2.
+			chalk_cost = 2 if res.foul == "Scratch" else 1
 			if has_perk("glasscannon"):
 				chalk_cost += 1   # Astatine Edge: every foul costs one more
 		if frost_shield:
@@ -1127,9 +1147,9 @@ func apply_shot(res: Dictionary, was_break: bool, balls_left: int, cue_on_table:
 			if imbues[n] == "heavy":
 				imbue_level.erase(n)   # Weighted drops back to ×3
 		element_mix = []
-	# The 8 going in early costs 2 Chalk even when the shot scored (Carbon Core makes it safe).
+	# The 8 going in early costs its shot even when the shot scored (Carbon Core makes it safe).
 	if res.get("eight_early", false) and not eight_safe():
-		chalk_cost = maxi(chalk_cost, 2)
+		chalk_cost = maxi(chalk_cost, SHOT_FEE)
 	if res.get("safe", false):
 		chalk_cost = 0   # Clover sank: the shot is free
 	if chalk_cost > 0:
@@ -1160,8 +1180,7 @@ func apply_shot(res: Dictionary, was_break: bool, balls_left: int, cue_on_table:
 	if int(res.get("new_hot", -1)) >= 0 and hot_pocket >= 0 and not (has_perk("side") and int(res.new_hot) in [1, 4]):
 		hot_pocket = int(res.new_hot)   # Ember chose it
 	if balls_left == 0:
-		racks_cleared += 1
-		chalk = mini(MAX_CHALK, chalk + 1)
+		racks_cleared += 1   # a fresh rack, but no Chalk: only a cleared table gives Chalk
 		out.rack_cleared = true
 	return out
 
@@ -1489,7 +1508,7 @@ func to_dict() -> Dictionary:
 		"best_shot": best_shot, "tables_cleared": tables_cleared, "best_heat": best_heat,
 		"phase": phase, "carry": carry, "record_id": record_id, "daily_key": daily_key,
 		"handicap": handicap, "total_score": total_score, "items": items, "ball_set": ball_set,
-		"ball_kinds": _kinds_out(), "lucky_mult": _keys_out(lucky_mult), "imbue_level": _keys_out(imbue_level), "seed_growth": seed_growth, "removals": removals, "removed_total": removed_total, "tools": tools,
+		"ball_kinds": _kinds_out(), "lucky_mult": _keys_out(lucky_mult), "imbue_level": _keys_out(imbue_level), "seed_growth": seed_growth, "removals": removals, "chalk_bought": chalk_bought, "removed_total": removed_total, "tools": tools,
 	}
 	if phase == "table":
 		d["table"] = {
@@ -1633,6 +1652,7 @@ func load_dict(d: Dictionary) -> bool:
 	for k in d.get("imbue_level", {}):
 		imbue_level[int(k)] = int(d.imbue_level[k])
 	removals = int(d.get("removals", 0))
+	chalk_bought = int(d.get("chalk_bought", 0))
 	removed_total = int(d.get("removed_total", removals))
 	# v1 saves only knew "start of table".
 	phase = str(d.get("phase", "table"))

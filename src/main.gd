@@ -107,7 +107,7 @@ var lbl_heat: Label
 var lbl_line: Label
 var lbl_money: Label
 var chalk_pips: ChalkPips
-const CHALK_TIP := "Chalk is your shots for the whole run: you start with 5, every shot after the break costs 1, and a scratch or sinking the 8 early costs 2. Clearing a table gives 2 back. Win each table in a few big shots."
+const CHALK_TIP := "Chalk is your shots for the whole run: you start with 5, every shot after the break costs 1 and a scratch costs 2. Clearing a table gives 1, and the Pro Shop sells more at a rising price. Win each table in as few shots as you can."
 var spin_w: SpinWidget
 var power_w: PowerMeter
 var lbl_hint: Label
@@ -2433,7 +2433,7 @@ func _settled() -> void:
 		if result.foul == Scorer.EIGHT_FOUL:
 			msg += " - lose %d points" % result.penalty if result.penalty > 0 else (" - pay $%d" % result.eight_fine if result.eight_fine > 0 else (" - but +$%d" % -int(result.eight_fine) if result.eight_fine < 0 else ""))
 			if not run.eight_safe():
-				msg += " and 2 chalk"
+				msg += " and 1 chalk"
 		elif free_break:
 			msg = "Dry break - no penalty"
 		elif insured:
@@ -4357,7 +4357,7 @@ The [color=#ff8a30]hot pocket[/color] scores ×2. The black 8 also scores ×2.
 [b]Pausing a shot:[/b] While the balls roll, press [b]P[/b] (or tap [b]Pause[/b] on a phone) and everything freezes. The prediction then shows exactly where every ball goes from that moment. While paused you can use mid-shot items from your bar: [b]Second Strike[/b] (aim with the mouse, set power with the wheel or Up/Down, click to hit), [b]Pop-up Wall[/b] (click where it starts, then where it ends), [b]Blink[/b] (click where the cue ball reappears), and more. Right-click or Esc cancels an item. Press [b]P[/b] again, Space, Enter or click the table to play on.
 [b]Planning a pause:[/b] Press [b]L[/b] (or [b]Plan a pause[/b]) to lock the prediction, move along the cue ball's line and click where the shot should stop by itself. Settings can also pause every shot the moment the cue ball first hits a ball.
 
-[b]Chalk:[/b] Chalk lasts the whole run. As in real pool, you keep shooting while you sink. You start with 5. Every shot after the break costs 1 chalk; a scratch or an early 8 costs 2. A cleared table gives 2 back, a cleared rack 1. Run out and the run is over.
+[b]Chalk:[/b] Chalk lasts the whole run. You start with 5. Every shot after the break costs 1 Chalk and a scratch costs 2. A cleared table gives exactly 1. The Pro Shop sells more Chalk, but each one costs more than the last ($3, $5, $7...). Run out and the run is over.
 
 [b]Between tables:[/b] Spend money in the Pro Shop on Elements (six slots; switch any off and on between shots) and Isotopes (upgrade one ball for the rest of the run; you choose which, and each ball holds one). Clearing a table pays $4, plus $1 for every 10% you score over the target (up to $10) and $1 for every shot under 10 you needed (up to $5).
 
@@ -4529,6 +4529,17 @@ func _refresh_shop() -> void:
 			sfx.play("bad", 0.4))
 	rr.disabled = run.money < run.reroll_cost
 	bar.add_child(rr)
+	var ck := _button("Buy Chalk ($%d)" % run.chalk_price(), func():
+		if run.buy_chalk():
+			sfx.play("coin", 0.8, 1.15)
+			_flash_banner("+1 CHALK  ·  NEXT ONE $%d" % run.chalk_price(), Color(0.5, 0.78, 1.0), 1.0)
+			_refresh_shop()
+			_refresh_hud()
+		else:
+			sfx.play("bad", 0.4), Color(0.5, 0.78, 1.0))
+	ck.disabled = run.money < run.chalk_price() or run.chalk >= RunState.MAX_CHALK
+	ck.tooltip_text = "One more shot for the run. Every Chalk you buy costs $%d more than the last." % RunState.CHALK_PRICE_STEP
+	bar.add_child(ck)
 	var rm := _button("Remove a ball ($%d)" % run.removal_cost(), _show_remove_picker, Color(1.0, 0.55, 0.55))
 	rm.disabled = run.money < run.removal_cost() or run.ball_set.size() <= 2
 	bar.add_child(rm)
