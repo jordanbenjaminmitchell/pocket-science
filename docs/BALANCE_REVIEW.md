@@ -50,9 +50,9 @@ Endless tables after the ninth raise the target ×1.6 each.
 | Table | Target | Board | Side bet stake | Your note | Done |
 |---|---|---|---|---|---|
 | 1 | 50 | The Local | $4 |  |  |
-| 2 | 120 | Any tier 1 board | $4 |  |  |
-| 3 | 215 | Any tier 1 board | $8 |  |  |
-| 4 | 270 | Any tier 2 board | $8 |  |  |
+| 2 | 90 | Any tier 1 board | $4 |  |  |
+| 3 | 170 | Any tier 1 board | $8 |  |  |
+| 4 | 230 | Any tier 2 board | $8 |  |  |
 | 5 | 390 | The Clockwork Table | $12 |  |  |
 | 6 | 510 | Any tier 2 board | $12 |  |  |
 | 7 | 650 | Any tier 3 board | $16 |  |  |

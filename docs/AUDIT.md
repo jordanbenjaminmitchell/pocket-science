@@ -91,6 +91,25 @@ Rerun of the same 32 simulated runs, with the bots buying Chalk when they hold u
 
 The scarcity works as intended (every shot matters, Chalk gets bought), but table 2's target of 120 is still out of reach for most runs. If the run should usually reach the middle tables, the knob that keeps "1 per table, 1 per shot" intact is the **targets on tables 2–4** (for example 120 → 90, 215 → 170, 270 → 230), or **starting Chalk** (5 → 7).
 
+**Update 2: targets on tables 2–4 lowered** (120 → 90, 215 → 170, 270 → 230), same 32 runs:
+
+| Bot | Wins | Tables cleared (mean) | Before | Where runs end |
+|---|---|---|---|---|
+| Novice | 0 / 8 | 1.4 | 0.9 | Tables 0–2 |
+| Casual | 0 / 8 | 1.2 | 1.0 | Table 2 (6 of 8) |
+| Builder | 0 / 8 | 1.8 | 1.6 | Tables 2–4 |
+| Expert | 0 / 8 | 2.9 | 2.9 | Tables 3–5 |
+
+A small gain. Runs end because the shots run out, not because the targets are too high:
+- The bots sink about 0.4–0.8 balls per shot.
+- With 1 Chalk per cleared table, each table after the first gets about two shots, plus whatever Chalk is bought.
+- Lost tables usually end at 50–100% of the target after 4–6 shots.
+
+Further levers, from least to most change to the rule:
+1. A cheaper first Chalk in the shop ($2) or a flatter price rise (+$1).
+2. More money per cleared table, so buying Chalk is the main use of money.
+3. Starting with 7 Chalk.
+
 ### 2.2 Early game teaches too much at once (P1)
 - A first table shows, at once:
   - the table rule;

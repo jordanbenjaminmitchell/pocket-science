@@ -456,9 +456,9 @@ const HANDICAPS := [
 ## The nine-table tour. "boss" fixes a table; otherwise one is drawn from "tier".
 const TABLES := [
 	{"target": 50, "boss": "local"},
-	{"target": 120, "tier": 1},
-	{"target": 215, "tier": 1},
-	{"target": 270, "tier": 2},
+	{"target": 90, "tier": 1},
+	{"target": 170, "tier": 1},
+	{"target": 230, "tier": 2},
 	{"target": 390, "boss": "elements"},
 	{"target": 510, "tier": 2},
 	{"target": 650, "tier": 3},
