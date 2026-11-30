@@ -20,6 +20,8 @@ func _go() -> void:
 		game.settings.large_text = true
 	if OS.get_environment("PS_HOLE") != "":
 		game.debug_hole = float(OS.get_environment("PS_HOLE"))
+	if OS.get_environment("PS_PAD") != "":
+		game.debug_pad = float(OS.get_environment("PS_PAD"))   # e.g. 0.06 for a 6% bottom margin
 	root.add_child(game)
 	if OS.get_environment("PS_LAYOUT") == "wide":
 		game.settings.screen_layout = 1

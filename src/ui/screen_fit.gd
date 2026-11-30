@@ -18,10 +18,11 @@ const PANEL_MARGIN := 24.0    # left + right padding inside a side panel
 const WIDE_CARD_H := 124.0
 
 
-static func classic() -> Dictionary:
+static func classic(pad := 0.0) -> Dictionary:
 	return {
 		"wide": false,
-		"view": FRAME,
+		"view": FRAME + Vector2(0, pad),
+		"pad": pad,
 		"frame_x": 0.0,
 		"table_offset": Vector2.ZERO,
 		"panel_pos": Vector2(14, 14),
@@ -36,25 +37,28 @@ static func classic() -> Dictionary:
 
 ## `hole` is how far a camera cutout intrudes from a short screen edge. The phone
 ## can be turned either way up, so both sides leave room for it.
-static func solve(window: Vector2, want_wide: bool, hole: float) -> Dictionary:
+## `pad` is empty canvas kept below the game for a phone's gesture bar: the game
+## still uses its 900 units of height, and the canvas is that much taller.
+static func solve(window: Vector2, want_wide: bool, hole: float, pad := 0.0) -> Dictionary:
 	if not want_wide or window.x <= 0.0 or window.y <= 0.0:
-		return classic()
-	var width := roundf(FRAME.y * window.x / window.y)
+		return classic(pad)
+	var width := roundf((FRAME.y + pad) * window.x / window.y)
 	if width <= FRAME.x:
-		return classic()
-	var view := Vector2(width, FRAME.y)
-	var offset := (view * 0.5 - TABLE_BOX.get_center()).round()
+		return classic(pad)
+	var view := Vector2(width, FRAME.y + pad)
+	var offset := (Vector2(width, FRAME.y) * 0.5 - TABLE_BOX.get_center()).round()
 	var table_left := TABLE_BOX.position.x + offset.x
 	var right := TABLE_BOX.end.x + offset.x + GAP
 	var margin := maxf(hole, EDGE)
 	var room := minf(table_left - GAP - margin, width - right - margin)
 	if room < MIN_PANEL:
-		return classic()   # not enough screen either side to be worth it
+		return classic(pad)   # not enough screen either side to be worth it
 	var w := minf(room, MAX_PANEL)
 	var left := table_left - GAP - w
 	return {
 		"wide": true,
 		"view": view,
+		"pad": pad,
 		"frame_x": (width - FRAME.x) * 0.5,
 		"table_offset": offset,
 		"panel_pos": Vector2(left, 14),

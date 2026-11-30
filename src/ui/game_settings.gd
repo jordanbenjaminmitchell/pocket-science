@@ -31,9 +31,12 @@ var fine_drag := false      # touch: dragging turns the aim a little instead of 
 var dev_mode := false       # unlocks every Perk, cue and difficulty, and skips the introduction
 var invert_aim := false     # touch: Fine aim drags and the FINE AIM strip turn the other way
 var particles_min := false  # Particles: Minimum, no decorative particles anywhere
+var edge_pad := 0           # index into EDGE_PADS: room kept clear at the bottom for a phone's gesture bar
 var score_preview := true   # show what the aimed shot will score, counting every ball it knocks in
 
 const SCREEN_LAYOUTS := ["Classic", "Wide"]
+## Bottom screen margin, as a share of the screen height (on top of what the phone reports).
+const EDGE_PADS := [0.0, 0.02, 0.04, 0.06, 0.08, 0.10]
 ## "All balls" also simulates the shot and draws where every ball will end up.
 const GUIDE_LINES := ["Standard", "All balls"]
 const FRAME_CAPS := [0, 30, 60, 120, 144, 240]
@@ -51,7 +54,7 @@ const ACTIONS := {
 
 var keys := {}
 
-const KEYS := ["master", "music", "sfx", "fullscreen", "vsync", "shake", "reduced_motion", "aim_speed", "pull", "invert_drag", "click_shoot", "colorblind", "number_tags", "large_text", "touch_mode", "frame_cap", "window_size", "screen_layout", "guide_lines", "pause_on_hit", "guide_rev", "smooth_arrows", "fine_drag", "dev_mode", "invert_aim", "particles_min", "score_preview"]
+const KEYS := ["master", "music", "sfx", "fullscreen", "vsync", "shake", "reduced_motion", "aim_speed", "pull", "invert_drag", "click_shoot", "colorblind", "number_tags", "large_text", "touch_mode", "frame_cap", "window_size", "screen_layout", "guide_lines", "pause_on_hit", "guide_rev", "smooth_arrows", "fine_drag", "dev_mode", "invert_aim", "particles_min", "score_preview", "edge_pad"]
 
 
 func load_file() -> void:
@@ -86,6 +89,8 @@ func _device_defaults() -> void:
 		touch_mode = true
 		large_text = true
 		screen_layout = 1
+		edge_pad = 3          # 6%: clear of the gesture bar on phones that do not report it
+		frame_cap = 2         # 60 FPS: cooler and kinder to the battery
 
 
 func reset_keys() -> void:
@@ -136,6 +141,7 @@ func _clamp() -> void:
 	large_text = bool(large_text)
 	touch_mode = bool(touch_mode)
 	frame_cap = clampi(int(frame_cap), 0, FRAME_CAPS.size() - 1)
+	edge_pad = clampi(int(edge_pad), 0, EDGE_PADS.size() - 1)
 	window_size = clampi(int(window_size), 0, WINDOW_SIZES.size() - 1)
 	screen_layout = clampi(int(screen_layout), 0, SCREEN_LAYOUTS.size() - 1)
 	guide_lines = clampi(int(guide_lines), 0, GUIDE_LINES.size() - 1)

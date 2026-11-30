@@ -118,6 +118,7 @@ var fit := ScreenFit.classic()
 var fit_key := ""
 var debug_hole := -1.0   # capture tool: pretend the phone has this camera cutout
 var debug_window := Vector2i.ZERO   # tests: pretend the window is this size
+var debug_pad := -1.0   # capture tool: pretend the phone needs this share of the height kept clear
 var overlay: Control
 var score_eq: ScoreEq
 var selected_perk := -1
@@ -4028,7 +4029,7 @@ func _show_title() -> void:
 		var bl := _label("Best run: %d tables cleared  ·  best shot %d  ·  best Heat %d" % [best.tables, best.shot, best.heat], 15, Color(1.0, 0.85, 0.45), F_REG)
 		bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(bl)
-	var foot := _label("Real pool physics · exact guideline · %d Elements · 9 boss tables + endless" % Catalog.PERKS.size(), 13, Color(0.55, 0.55, 0.6), F_REG)
+	var foot := _label("Real pool physics · exact guideline · %d Elements · %d boards + endless" % [Catalog.PERKS.size(), Catalog.BOSSES.size()], 13, Color(0.55, 0.55, 0.6), F_REG)
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(foot)
 
@@ -4784,18 +4785,36 @@ func _hole_inset() -> float:
 	return clampf(px * ScreenFit.FRAME.y / screen.y, 0.0, 200.0)
 
 
+## Canvas units kept empty at the bottom: the phone's own bottom inset (gesture
+## bar) or the Screen margin setting, whichever is larger.
+func _bottom_pad() -> float:
+	var frac: float = GameSettings.EDGE_PADS[settings.edge_pad]
+	if debug_pad >= 0.0:
+		frac = debug_pad
+	elif OS.has_feature("mobile"):
+		var screen := Vector2(DisplayServer.screen_get_size())
+		if screen.x > screen.y and screen.y > 0.0:
+			var safe := Rect2(DisplayServer.get_display_safe_area())
+			frac = maxf(frac, clampf((screen.y - safe.end.y) / screen.y, 0.0, 0.15))
+	frac = clampf(frac, 0.0, 0.15)
+	return roundf(ScreenFit.FRAME.y * frac / (1.0 - frac))
+
+
 ## Applies the Classic or Wide arrangement. Runs often, and only acts on a change.
 func _apply_screen_layout() -> void:
 	var win := get_window()
 	var win_size := debug_window if debug_window != Vector2i.ZERO else win.size
 	var hole := _hole_inset()
-	var key := "%s|%s|%.1f" % [settings.screen_layout, win_size, hole]
+	var pad := _bottom_pad()
+	var key := "%s|%s|%.1f|%.1f" % [settings.screen_layout, win_size, hole, pad]
 	if key == fit_key:
 		return
 	fit_key = key
 	var was_x: float = fit.frame_x
-	fit = ScreenFit.solve(Vector2(win_size), settings.screen_layout == 1, hole)
+	fit = ScreenFit.solve(Vector2(win_size), settings.screen_layout == 1, hole, pad)
 	win.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND if fit.wide else Window.CONTENT_SCALE_ASPECT_KEEP
+	# The canvas grows taller by the bottom margin; the game stays in its top 900 units.
+	win.content_scale_size = Vector2i(int(ScreenFit.FRAME.x), int(ScreenFit.FRAME.y + pad))
 	room_rect.size = fit.view
 	(room_rect.material as ShaderMaterial).set_shader_parameter("size", fit.view)
 	var origin: Vector2 = TABLE_ORIGIN + fit.table_offset
@@ -4868,6 +4887,7 @@ func _show_settings(back: Callable) -> void:
 	_setting_choice(grid, "Prediction lines", "guide_lines", GameSettings.GUIDE_LINES)
 	_setting_toggle(grid, "Pause when the cue ball first hits", "pause_on_hit")
 	_setting_toggle(grid, "Show each shot's score before you shoot", "score_preview")
+	_setting_choice(grid, "Screen bottom margin", "edge_pad", GameSettings.EDGE_PADS.map(func(f): return "%d%%" % int(round(f * 100.0))))
 	_setting_toggle(grid, "Arrow keys sweep (no ¼° steps)", "smooth_arrows")
 	_setting_toggle(grid, "Colour-blind guideline palette", "colorblind")
 	_setting_toggle(grid, "Number tags on every ball", "number_tags")
