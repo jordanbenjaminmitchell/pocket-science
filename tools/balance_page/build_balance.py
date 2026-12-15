@@ -3,7 +3,7 @@ pass (balance_prev.json), and adds the filter controls to the template."""
 import json
 import os
 here = os.path.dirname(os.path.abspath(__file__))
-proj = r'C:\Users\JordanMitchell\Documents\Codex\Pocket-Science-Revamp'
+proj = os.path.abspath(os.path.join(here, '..', '..'))
 cur = json.load(open(os.path.join(proj, 'docs', 'balance_data.json'), encoding='utf-8'))
 prev = json.load(open(os.path.join(here, 'balance_prev.json'), encoding='utf-8'))
 old = {}
@@ -55,8 +55,8 @@ sub('''    <label class="tog"><input type="checkbox" id="onlyNotes"> Only rows w
       <option value="open">Notes not done yet</option>
       <option value="done">Notes done</option>
     </select>''')
-sub('''<p class="sub">Every tunable number in the game. Type a note on any row: it saves as you go, and Claude reads your notes, makes the changes and replies under each one.</p>''',
-    '''<p class="sub">Every tunable number in the game. Type a note on any row: it saves as you go, and Claude reads your notes, makes the changes and replies under each one. Rows in bold are new or changed in the latest pass; a changed cell shows its old value struck through.</p>''')
+sub('''<p class="sub">Add review notes to individual rows. Notes are saved in this browser.</p>''',
+    '''<p class="sub">Add review notes to individual rows. Notes are saved in this browser. Rows in bold are new or changed in the latest pass; a changed cell shows its old value struck through.</p>''')
 sub('''  const only = $("#onlyNotes").checked;''', '''  const show = $("#show").value;
   const keep = (r) => {
     const n = notes[r.key] || {};

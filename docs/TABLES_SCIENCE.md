@@ -6,7 +6,7 @@ In this plan, every board is named for a real idea in maths, physics or chemistr
 
 **Rules kept from the brainstorm:** the prediction line tells the truth (movers follow fixed patterns in shot time, Sharks are solid), and pausing freezes everything.
 
-From the other AI's proposal, these ideas are adopted here under science names: The Funnel (**Venturi**), The Shortcut (**Einstein–Rosen Bridge**), The Split (**Semipermeable Membrane**), Rail Relay (**Capacitor**), Moving Target (**Kepler Orbit**), Aftershock (**Chain Reaction**), Spin Cycle (**Coriolis**) and Corner Case (**The L-Shell**). Its playtest note stands: early boards are too easy (one break cleared a whole table), so the balance pass should raise tables 1–3.
+The tables use the following science names: The Funnel (**Venturi**), The Shortcut (**Einstein–Rosen Bridge**), The Split (**Semipermeable Membrane**), Rail Relay (**Capacitor**), Moving Target (**Kepler Orbit**), Aftershock (**Chain Reaction**), Spin Cycle (**Coriolis**) and Corner Case (**The L-Shell**). Its playtest note stands: early boards are too easy (one break cleared a whole table), so the balance pass should raise tables 1–3.
 
 ## Early boards (tables 1–3): one idea each
 

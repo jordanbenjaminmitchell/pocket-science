@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs every headless suite; fails on any script error.
-GODOT="${GODOT:-/c/Users/JordanMitchell/Documents/Codex/2026-09-08/can/work/godot/Godot_v4.7.2-stable_win64_console.exe}"
+GODOT="${GODOT:-godot}"
 GODOT_TIMEOUT_BIN="${GODOT_TIMEOUT_BIN:-/usr/bin/timeout}"
 cd "$(dirname "$0")"
 # Tests write saves and settings, so run them against a throwaway profile:
