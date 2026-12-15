@@ -176,7 +176,7 @@ Still no tests run, by the user's request. Everything compiles (checked with `--
 
 The user asked for no tests or CI until they say so. Everything below is written but has not been run. Run `./run_tests.sh` and `FULL=1 ./tools/ci.sh` first when testing is allowed.
 
-- **Balance review, editable in Claude:** https://claude.ai/artifact/UBeJUAEVm52yp1xrEBUBN3
+- **Balance review:** Generate the local page with `python tools/balance_page/build_balance.py`.
   - It is built from `docs/balance_data.json`, which `tools/balance_doc.gd` writes alongside `docs/BALANCE_REVIEW.md`.
   - Notes live in the artifact's db, collection `notes`, with the row key as the doc id (for example `elements-featherweight`). The user writes `note`; reply with `reply` and `status` ("done" or "doing").
   - When the data changes, regenerate it and republish the page. The notes stay in the db.
